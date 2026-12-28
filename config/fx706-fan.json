@@ -1,0 +1,31 @@
+{
+  "poll_interval_sec": 2.0,
+  "hysteresis_c": 4.0,
+  "kickstart_pwm": 65,
+  "shared_heatpipe_cpu_c": 80,
+  "shared_heatpipe_min_gpu_pwm": 70,
+  "emergency_cpu_c": 94,
+  "emergency_gpu_c": 86,
+  "cpu_curve": [
+    [45, 0],
+    [52, 42],
+    [58, 58],
+    [65, 78],
+    [72, 105],
+    [78, 138],
+    [84, 178],
+    [90, 220],
+    [95, 255]
+  ],
+  "gpu_curve": [
+    [45, 0],
+    [52, 40],
+    [58, 56],
+    [64, 78],
+    [70, 108],
+    [75, 145],
+    [80, 185],
+    [84, 225],
+    [88, 255]
+  ]
+}
