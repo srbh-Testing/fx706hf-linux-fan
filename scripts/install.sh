@@ -22,13 +22,16 @@ if [ ! -f "${MOK_DIR}/MOK.priv" ] \vert{}\vert{} [ ! -f "${MOK_DIR}/MOK.der" ]; 
 fi
 
 echo "[3/5] Installing kernel module via DKMS..."
-sudo rm -rf "/usr/src/fx706-fan-1.0"
-sudo mkdir -p "/usr/src/fx706-fan-1.0"
-sudo cp "${ROOT_DIR}/kernel/fx706_fan.c" "${ROOT_DIR}/kernel/Makefile" "${ROOT_DIR}/kernel/dkms.conf" "/usr/src/fx706-fan-1.0/"
+sudo rm -rf "/usr/src/fx706-fan-2.1"
+sudo install -d -m 0755 -o root -g root "/usr/src/fx706-fan-2.1"
+sudo install -m 0644 -o root -g root "${ROOT_DIR}/kernel/fx706_fan.c" "${ROOT_DIR}/kernel/Makefile" "${ROOT_DIR}/kernel/dkms.conf" "/usr/src/fx706-fan-2.1/"
 sudo dkms remove -m fx706-fan -v 1.0 --all 2>/dev/null || true
-sudo dkms add -m fx706-fan -v 1.0
-sudo dkms build -m fx706-fan -v 1.0
-sudo dkms install -m fx706-fan -v 1.0
+sudo dkms remove -m fx706-fan -v 2.0 --all 2>/dev/null || true
+sudo dkms remove -m fx706-fan -v 2.1 --all 2>/dev/null || true
+sudo dkms add -m fx706-fan -v 2.1
+sudo dkms build -m fx706-fan -v 2.1
+sudo dkms install -m fx706-fan -v 2.1
+sudo update-initramfs -u -k "${KVER}"
 
 echo "fx706_fan" | sudo tee /etc/modules-load.d/fx706_fan.conf >/dev/null
 echo "options fx706_fan allow_write=1" | sudo tee /etc/modprobe.d/fx706_fan.conf >/dev/null
